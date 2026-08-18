@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#fffaf2" />
+  <title>My Videos</title>
+  <style>
+    :root{--bg:#fffaf2;--card:#fff;--ink:#172033;--muted:#687083;--line:#e8e2d8;--accent:#5b67f1;--danger:#c93b3b;--shadow:0 10px 30px rgba(36,31,53,.10)}
+    *{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    button,input{font:inherit} button{cursor:pointer}.hidden{display:none!important}.app{min-height:100vh}
+    header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(255,250,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,226,216,.85)}
+    .brand,.profile-switch{display:flex;align-items:center;gap:10px}.brand{font-size:22px;font-weight:900;letter-spacing:-.4px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#8f70ff);color:#fff;box-shadow:var(--shadow)}
+    .header-actions{display:flex;align-items:center;gap:8px}.profile-switch,.parent-btn,.ghost,.primary,.danger{border:0;border-radius:14px;padding:11px 15px;font-weight:800}.profile-switch,.parent-btn,.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.primary{background:var(--accent);color:#fff}.danger{background:#fff0f0;color:var(--danger);border:1px solid #ffd7d7}.profile-emoji{font-size:20px}
+    main{max-width:1240px;margin:auto;padding:22px 18px 60px}.hero{padding:8px 0 20px}h1{font-size:clamp(28px,5vw,48px);line-height:1;margin:0 0 8px;letter-spacing:-1.3px}.sub{color:var(--muted);font-size:16px;margin:0}
+    .channels{display:flex;gap:10px;overflow:auto;padding:4px 0 18px;scrollbar-width:none}.channels::-webkit-scrollbar{display:none}.chip{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;color:var(--ink)}.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}.chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.video{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(232,226,216,.8);transition:.15s transform}.video:active{transform:scale(.985)}.thumb-wrap{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden}.thumb{width:100%;height:100%;object-fit:cover;display:block}.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent,rgba(0,0,0,.08))}.play span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.93);font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.16)}.meta{padding:13px 14px 15px}.title{font-size:15px;line-height:1.28;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.channel-name{margin-top:7px;font-size:13px;color:var(--muted);font-weight:700}
+    .empty{padding:60px 24px;text-align:center;background:#fff;border:2px dashed var(--line);border-radius:24px}.empty .emoji{font-size:56px;margin-bottom:12px}.empty h2{margin:0 0 8px}.empty p{margin:0;color:var(--muted)}.loading{text-align:center;padding:45px;color:var(--muted);font-weight:800}
+    .modal{position:fixed;inset:0;z-index:100;background:rgba(15,18,30,.68);display:grid;place-items:center;padding:16px}.panel{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--bg);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.30)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:22px}.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}.panel-body{padding:20px}.field{margin-bottom:16px}label{display:block;font-size:13px;font-weight:900;margin-bottom:7px;color:#4c5364}input{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 15px;outline:none;color:var(--ink)}input:focus{border-color:#a5abff;box-shadow:0 0 0 4px rgba(91,103,241,.10)}.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.help{font-size:13px;line-height:1.45;color:var(--muted);margin-top:8px}.notice{padding:12px 14px;border-radius:14px;background:#eef0ff;color:#3842aa;font-size:13px;font-weight:750;margin-bottom:15px}.error{padding:11px 13px;border-radius:13px;background:#fff0f0;color:#a62d2d;font-size:13px;font-weight:750;margin:10px 0}
+    .section-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:900;margin:24px 0 10px}.profile-admin{display:flex;gap:10px;overflow:auto;padding-bottom:4px}.profile-pill{flex:none;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 13px;font-weight:900;display:flex;align-items:center;gap:8px}.profile-pill.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,103,241,.10)}.profile-pill .x{color:var(--danger);font-weight:900;margin-left:4px}
+    .search-results,.approved-list{display:grid;gap:10px;margin-top:12px}.channel-card,.approved{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}.channel-card img,.approved img{width:54px;height:54px;border-radius:50%;object-fit:cover}.channel-info,.approved-info{flex:1;min-width:0}.channel-title,.approved-title{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.channel-handle,.approved-id{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.approve-small{border:0;border-radius:12px;background:#eef0ff;color:#3842aa;padding:9px 11px;font-weight:900}.approve-small[disabled]{opacity:.55}.small-danger{border:0;border-radius:12px;background:#fff0f0;color:var(--danger);padding:9px 10px;font-weight:900}
+    .profiles-overlay{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:28px}.profiles-box{width:min(850px,100%);text-align:center}.profiles-box h1{margin-bottom:10px}.profile-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:30px}.profile-card{width:150px;border:0;background:transparent}.avatar{width:126px;height:126px;margin:auto;border-radius:32px;background:#fff;border:3px solid transparent;box-shadow:var(--shadow);display:grid;place-items:center;font-size:58px;transition:.15s}.profile-card:active .avatar{transform:scale(.97)}.profile-card:hover .avatar{border-color:var(--accent)}.profile-name{font-size:20px;font-weight:900;margin-top:12px}.profiles-parent{margin-top:34px}
+    .player-modal{position:fixed;inset:0;z-index:120;background:#0d0f15;display:flex;flex-direction:column}.player-top{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;color:#fff}.back{border:0;background:#272b36;color:#fff;border-radius:13px;padding:11px 14px;font-weight:900}.player-title{font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-box{flex:1;display:grid;place-items:center;min-height:0;background:#000}.player-box iframe{width:min(100vw,1400px);height:min(78.75vw,calc(100vh - 72px));max-height:calc(100vh - 72px);border:0;aspect-ratio:16/9;background:#000}
+    .pin-dots{display:flex;gap:10px;justify-content:center;margin:14px 0 20px}.dot{width:14px;height:14px;border-radius:50%;background:#ddd}.dot.on{background:var(--accent)}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:auto}.key{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;font-size:20px;font-weight:900}.key.alt{font-size:14px;color:var(--muted)}.setup-note{text-align:center;color:var(--muted);font-size:13px;margin:-6px 0 18px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meta{padding:10px 11px 12px}.title{font-size:14px}.channel-name{font-size:12px}header{padding:10px 12px}.brand span{display:none}.brand-mark{width:38px;height:38px;border-radius:13px}main{padding:17px 12px 44px}.panel-body{padding:16px}.player-box iframe{width:100vw;height:auto;max-height:none}.profile-switch{padding:9px 10px}.parent-btn{padding:9px 10px}.avatar{width:108px;height:108px;font-size:50px}.profile-card{width:125px}}@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.play span{width:46px;height:46px}.header-actions{gap:5px}.profile-switch,.parent-btn{font-size:12px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="brand-mark">▶</div><span>My Videos</span></div>
+    <div class="header-actions">
+      <button class="profile-switch hidden" id="profileSwitch"><span class="profile-emoji" id="headerEmoji">🙂</span><span id="headerProfile">Profile</span> ▾</button>
+      <button class="parent-btn" id="parentOpen">🔒 Parents</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero"><h1 id="heroTitle">Pick something to watch</h1><p class="sub">Only videos from channels your parent approved.</p></section>
+    <div class="channels hidden" id="channelChips"></div><div class="loading hidden" id="loading">Loading your videos…</div><div class="grid" id="videoGrid"></div>
+    <div class="empty hidden" id="emptyState"><div class="emoji">📺</div><h2>No channels yet</h2><p>A parent can approve channels for this profile.</p></div>
+  </main>
+</div>
+
+<div class="profiles-overlay hidden" id="profilesOverlay">
+  <div class="profiles-box"><h1>Who’s watching?</h1><p class="sub">Choose your profile.</p><div class="profile-grid" id="profileGrid"></div><button class="parent-btn profiles-parent" id="profilesParent">🔒 Parents</button></div>
+</div>
+
+<div class="modal hidden" id="pinModal" aria-modal="true" role="dialog"><div class="panel" style="width:min(430px,100%)"><div class="panel-head"><h2 id="pinTitle">Parent PIN</h2><button class="close" data-close="pinModal">×</button></div><div class="panel-body"><p class="setup-note" id="pinHint">Enter your 4-digit parent PIN.</p><div class="pin-dots" id="pinDots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="error hidden" id="pinError"></div><div class="keypad" id="keypad"></div></div></div></div>
+
+<div class="modal hidden" id="parentModal" aria-modal="true" role="dialog"><div class="panel"><div class="panel-head"><h2>Parent Settings</h2><button class="close" data-close="parentModal">×</button></div><div class="panel-body">
+  <div class="notice">Each profile has its own approved channel list. Kids only see videos from the channels you approve for their profile.</div>
+  <div class="section-title">Kid profiles</div>
+  <div class="profile-admin" id="profileAdmin"></div>
+  <div class="row" style="margin-top:12px"><input id="profileName" maxlength="24" placeholder="Child name"/><input id="profileEmoji" maxlength="4" value="🙂" style="max-width:82px;text-align:center;font-size:22px"/><button class="primary" id="addProfile">Add profile</button></div>
+  <div class="error hidden" id="profileError"></div>
+
+  <div id="profileSettings" class="hidden">
+    <div class="section-title">Approve channels for <span id="settingsProfileName"></span></div>
+    <div class="field"><label for="channelSearch">Search by show or channel name</label><div class="row"><input id="channelSearch" placeholder="Bluey, Ms Rachel, Danny Go..." autocomplete="off"/><button class="primary" id="searchChannels">Search</button></div><div class="help">Search returns YouTube channels. Tap <b>Approve</b> on the one you want.</div><div class="error hidden" id="searchError"></div><div class="search-results" id="searchResults"></div></div>
+    <div class="section-title">Or paste a channel link</div>
+    <div class="field"><div class="row"><input id="channelInput" placeholder="YouTube channel URL or @handle" autocomplete="off"/><button class="ghost" id="addChannel">Approve</button></div><div class="error hidden" id="channelError"></div></div>
+    <div class="section-title">Approved channels</div><div class="approved-list" id="approvedList"></div>
+  </div>
+  <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)"><button class="ghost" id="changePin">Change parent PIN</button></div>
+</div></div></div>
+
+<div class="player-modal hidden" id="playerModal"><div class="player-top"><button class="back" id="closePlayer">← Back</button><div class="player-title" id="playerTitle"></div></div><div class="player-box" id="playerBox"></div></div>
+
+<script>
+(() => {
+  const STORAGE_PROFILES='kidvid_profiles_v2', STORAGE_ACTIVE='kidvid_active_profile_v2', STORAGE_PIN='kidvid_parent_pin_v1', OLD_CHANNELS='kidvid_approved_channels_v1';
+  const $=id=>document.getElementById(id);
+  const state={profiles:loadProfiles(),activeProfileId:localStorage.getItem(STORAGE_ACTIVE)||'',settingsProfileId:'',activeChannel:'all',videos:[],pinBuffer:'',pinMode:'unlock'};
+
+  function uid(){return 'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+  function loadProfiles(){
+    try{const saved=JSON.parse(localStorage.getItem(STORAGE_PROFILES)||'[]');if(Array.isArray(saved)&&saved.length)return saved}catch{}
+    try{const old=JSON.parse(localStorage.getItem(OLD_CHANNELS)||'[]');if(Array.isArray(old)&&old.length){const migrated=[{id:uid(),name:'Kids',emoji:'🙂',channels:old}];localStorage.setItem(STORAGE_PROFILES,JSON.stringify(migrated));return migrated}}catch{}
+    return [];
+  }
+  function saveProfiles(){localStorage.setItem(STORAGE_PROFILES,JSON.stringify(state.profiles))}
+  function activeProfile(){return state.profiles.find(p=>p.id===state.activeProfileId)||null}
+  function settingsProfile(){return state.profiles.find(p=>p.id===state.settingsProfileId)||null}
+  function hasPin(){return /^\d{4}$/.test(localStorage.getItem(STORAGE_PIN)||'')}
+  function esc(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+  function openModal(id){$(id).classList.remove('hidden')} function closeModal(id){$(id).classList.add('hidden')}
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+
+  function renderProfilesOverlay(){
+    $('profileGrid').innerHTML=state.profiles.map(p=>`<button class="profile-card" data-profile="${esc(p.id)}"><div class="avatar">${esc(p.emoji||'🙂')}</div><div class="profile-name">${esc(p.name)}</div></button>`).join('');
+    $('profileGrid').querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>selectProfile(b.dataset.profile)));
+    $('profilesOverlay').classList.toggle('hidden',state.profiles.length===0?false:false);
+  }
+  function showProfiles(){renderProfilesOverlay();$('profilesOverlay').classList.remove('hidden')}
+  function selectProfile(id){
+    const p=state.profiles.find(x=>x.id===id);if(!p)return;state.activeProfileId=id;localStorage.setItem(STORAGE_ACTIVE,id);state.activeChannel='all';$('profilesOverlay').classList.add('hidden');renderHeader();refreshVideos();
+  }
+  function renderHeader(){const p=activeProfile();$('profileSwitch').classList.toggle('hidden',!p);if(p){$('headerEmoji').textContent=p.emoji||'🙂';$('headerProfile').textContent=p.name;$('heroTitle').textContent=`${p.name}’s videos`}}
+  $('profileSwitch').addEventListener('click',showProfiles);$('profilesParent').addEventListener('click',()=>openPin(hasPin()?'unlock':'setup'));
+
+  function openPin(mode='unlock'){state.pinMode=mode;state.pinBuffer='';updatePinDots();$('pinError').classList.add('hidden');if(mode==='setup'){$('pinTitle').textContent='Create Parent PIN';$('pinHint').textContent='Choose a 4-digit PIN kids won’t know.'}else if(mode==='change'){$('pinTitle').textContent='New Parent PIN';$('pinHint').textContent='Choose a new 4-digit parent PIN.'}else{$('pinTitle').textContent='Parent PIN';$('pinHint').textContent='Enter your 4-digit parent PIN.'}openModal('pinModal')}
+  function buildKeypad(){const keys=['1','2','3','4','5','6','7','8','9','clear','0','back'];$('keypad').innerHTML=keys.map(k=>`<button class="key ${isNaN(k)?'alt':''}" data-key="${k}">${k==='clear'?'Clear':k==='back'?'⌫':k}</button>`).join('');$('keypad').addEventListener('click',e=>{const k=e.target.closest('[data-key]')?.dataset.key;if(!k)return;if(k==='clear')state.pinBuffer='';else if(k==='back')state.pinBuffer=state.pinBuffer.slice(0,-1);else if(state.pinBuffer.length<4)state.pinBuffer+=k;updatePinDots();if(state.pinBuffer.length===4)setTimeout(submitPin,90)})}
+  function updatePinDots(){[...$('pinDots').children].forEach((d,i)=>d.classList.toggle('on',i<state.pinBuffer.length))}
+  function pinError(msg){$('pinError').textContent=msg;$('pinError').classList.remove('hidden');state.pinBuffer='';updatePinDots()}
+  function submitPin(){if(state.pinMode==='setup'||state.pinMode==='change'){localStorage.setItem(STORAGE_PIN,state.pinBuffer);closeModal('pinModal');openParent();return}if(state.pinBuffer===localStorage.getItem(STORAGE_PIN)){closeModal('pinModal');openParent()}else pinError('That PIN is not correct.')}
+  function openParent(){if(!state.settingsProfileId||!state.profiles.some(p=>p.id===state.settingsProfileId))state.settingsProfileId=state.activeProfileId||state.profiles[0]?.id||'';openModal('parentModal');renderParent()}
+  $('parentOpen').addEventListener('click',()=>openPin(hasPin()?'unlock':'setup'));$('changePin').addEventListener('click',()=>{closeModal('parentModal');openPin('change')});
+
+  function renderParent(){
+    $('profileAdmin').innerHTML=state.profiles.map(p=>`<button class="profile-pill ${p.id===state.settingsProfileId?'active':''}" data-edit-profile="${esc(p.id)}"><span>${esc(p.emoji||'🙂')}</span><span>${esc(p.name)}</span><span class="x" data-delete-profile="${esc(p.id)}">×</span></button>`).join('');
+    $('profileAdmin').querySelectorAll('[data-edit-profile]').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('[data-delete-profile]'))return;state.settingsProfileId=b.dataset.editProfile;clearSearch();renderParent()}));
+    $('profileAdmin').querySelectorAll('[data-delete-profile]').forEach(x=>x.addEventListener('click',e=>{e.stopPropagation();deleteProfile(x.dataset.deleteProfile)}));
+    const p=settingsProfile();$('profileSettings').classList.toggle('hidden',!p);if(p){$('settingsProfileName').textContent=p.name;renderApproved()}
+  }
+  $('addProfile').addEventListener('click',()=>{const name=$('profileName').value.trim(),emoji=$('profileEmoji').value.trim()||'🙂';$('profileError').classList.add('hidden');if(!name){$('profileError').textContent='Enter a profile name.';$('profileError').classList.remove('hidden');return}const p={id:uid(),name:name.slice(0,24),emoji:emoji.slice(0,4),channels:[]};state.profiles.push(p);state.settingsProfileId=p.id;saveProfiles();$('profileName').value='';if(!state.activeProfileId){state.activeProfileId=p.id;localStorage.setItem(STORAGE_ACTIVE,p.id)}renderParent();renderHeader();showProfiles()});
+  function deleteProfile(id){const p=state.profiles.find(x=>x.id===id);if(!p)return;if(!confirm(`Delete ${p.name}’s profile?`))return;state.profiles=state.profiles.filter(x=>x.id!==id);if(state.activeProfileId===id){state.activeProfileId=state.profiles[0]?.id||'';if(state.activeProfileId)localStorage.setItem(STORAGE_ACTIVE,state.activeProfileId);else localStorage.removeItem(STORAGE_ACTIVE)}state.settingsProfileId=state.profiles[0]?.id||'';saveProfiles();renderParent();renderHeader();if(state.profiles.length)refreshVideos();else{state.videos=[];renderVideos();showProfiles()}}
+
+  async function api(url){const r=await fetch(url);let body={};try{body=await r.json()}catch{}if(!r.ok)throw new Error(body.error||'Something went wrong.');return body}
+  function clearSearch(){$('searchResults').innerHTML='';$('searchError').classList.add('hidden');$('channelSearch').value=''}
+  $('searchChannels').addEventListener('click',searchChannels);$('channelSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchChannels()});
+  async function searchChannels(){const q=$('channelSearch').value.trim();if(q.length<2)return;$('searchError').classList.add('hidden');$('searchChannels').disabled=true;$('searchChannels').textContent='Searching…';try{const data=await api('/api/search-channels?q='+encodeURIComponent(q));renderSearchResults(data.items||[])}catch(err){$('searchError').textContent=err.message;$('searchError').classList.remove('hidden')}finally{$('searchChannels').disabled=false;$('searchChannels').textContent='Search'}}
+  function renderSearchResults(items){const p=settingsProfile();if(!p)return;$('searchResults').innerHTML=items.length?items.map(ch=>{const approved=p.channels.some(c=>c.id===ch.id);return `<div class="channel-card"><img src="${esc(ch.thumbnail)}" alt=""><div class="channel-info"><div class="channel-title">${esc(ch.title)}</div><div class="channel-handle">${esc(ch.handle||'YouTube channel')}</div></div><button class="approve-small" data-search-approve="${esc(ch.id)}" ${approved?'disabled':''}>${approved?'Approved':'Approve'}</button></div>`}).join(''):'<div class="help">No matching channels found.</div>';items.forEach(ch=>{const b=$('searchResults').querySelector(`[data-search-approve="${CSS.escape(ch.id)}"]`);if(b&&!b.disabled)b.addEventListener('click',()=>approveChannel(ch,b))})}
+  async function approveChannel(ch,button){const p=settingsProfile();if(!p)return;if(p.channels.some(c=>c.id===ch.id))return;p.channels.push(ch);saveProfiles();button.disabled=true;button.textContent='Approved';renderApproved();if(p.id===state.activeProfileId)await refreshVideos()}
+
+  $('addChannel').addEventListener('click',addChannelByInput);$('channelInput').addEventListener('keydown',e=>{if(e.key==='Enter')addChannelByInput()});
+  async function addChannelByInput(){const q=$('channelInput').value.trim();if(!q)return;const p=settingsProfile();if(!p)return;$('channelError').classList.add('hidden');$('addChannel').disabled=true;$('addChannel').textContent='Checking…';try{const ch=await api('/api/channel?q='+encodeURIComponent(q));if(p.channels.some(x=>x.id===ch.id))throw new Error('That channel is already approved for this profile.');p.channels.push(ch);saveProfiles();$('channelInput').value='';renderApproved();if(p.id===state.activeProfileId)await refreshVideos()}catch(err){$('channelError').textContent=err.message;$('channelError').classList.remove('hidden')}finally{$('addChannel').disabled=false;$('addChannel').textContent='Approve'}}
+  function renderApproved(){const p=settingsProfile();if(!p)return;$('approvedList').innerHTML=p.channels.length?p.channels.map(ch=>`<div class="approved"><img src="${esc(ch.thumbnail)}" alt=""><div class="approved-info"><div class="approved-title">${esc(ch.title)}</div><div class="approved-id">${esc(ch.handle||ch.id)}</div></div><button class="small-danger" data-remove="${esc(ch.id)}">Remove</button></div>`).join(''):'<div class="help">No approved channels for this profile yet.</div>';$('approvedList').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',async()=>{p.channels=p.channels.filter(c=>c.id!==btn.dataset.remove);saveProfiles();renderApproved();if(p.id===state.activeProfileId)await refreshVideos()}))}
+
+  function renderChips(){const p=activeProfile(),el=$('channelChips');if(!p||!p.channels.length){el.classList.add('hidden');return}el.classList.remove('hidden');el.innerHTML=`<button class="chip ${state.activeChannel==='all'?'active':''}" data-filter="all">All</button>`+p.channels.map(ch=>`<button class="chip ${state.activeChannel===ch.id?'active':''}" data-filter="${esc(ch.id)}"><img src="${esc(ch.thumbnail)}" alt="">${esc(ch.title)}</button>`).join('');el.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.activeChannel=b.dataset.filter;renderChips();renderVideos()}))}
+  function renderVideos(){const videos=state.activeChannel==='all'?state.videos:state.videos.filter(v=>v.channelId===state.activeChannel);$('videoGrid').innerHTML=videos.map(v=>`<article class="video" data-video="${esc(v.videoId)}"><div class="thumb-wrap"><img class="thumb" loading="lazy" src="${esc(v.thumbnail)}" alt=""><div class="play"><span>▶</span></div></div><div class="meta"><div class="title">${esc(v.title)}</div><div class="channel-name">${esc(v.channelTitle)}</div></div></article>`).join('');$('videoGrid').querySelectorAll('[data-video]').forEach(card=>card.addEventListener('click',()=>{const v=state.videos.find(x=>x.videoId===card.dataset.video);if(v)playVideo(v)}))}
+  function playVideo(v){$('playerTitle').textContent=v.title;const src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.videoId)}?autoplay=1&rel=0&playsinline=1`;$('playerBox').innerHTML=`<iframe src="${src}" title="${esc(v.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;openModal('playerModal')}
+  $('closePlayer').addEventListener('click',()=>{$('playerBox').innerHTML='';closeModal('playerModal')});
+  async function refreshVideos(){const p=activeProfile();renderHeader();renderChips();if(!p||!p.channels.length){state.videos=[];renderVideos();$('emptyState').classList.remove('hidden');$('loading').classList.add('hidden');return}$('emptyState').classList.add('hidden');$('loading').classList.remove('hidden');$('videoGrid').innerHTML='';try{const results=await Promise.all(p.channels.map(async ch=>{try{const data=await api('/api/videos?playlistId='+encodeURIComponent(ch.uploadsPlaylistId)+'&maxResults=18');return(data.items||[]).map(v=>({...v,channelId:ch.id,channelTitle:ch.title}))}catch{return[]}}));state.videos=results.flat().sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));renderVideos()}finally{$('loading').classList.add('hidden')}}
+
+  buildKeypad();
+  if(state.profiles.length){if(!state.profiles.some(p=>p.id===state.activeProfileId))state.activeProfileId=state.profiles[0].id;localStorage.setItem(STORAGE_ACTIVE,state.activeProfileId);renderHeader();refreshVideos();showProfiles()}else{renderHeader();showProfiles()}
+})();
+</script>
+</body>
+</html>
