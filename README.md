@@ -1,29 +1,37 @@
-# Kids Approved Video App — v2
+# Kids Approved Video App v4
 
-A simple parent-curated YouTube viewer.
+A dark-first family video app where parents approve YouTube channels and kids only browse videos from those channels.
 
-## What changed in v2
+## v4 features
 
-- Parents can search by show/channel name instead of knowing the exact @handle.
-- Search results show channel image, name, and handle with one-tap Approve.
-- Multiple kid profiles.
-- Each profile has its own approved channel list.
-- Kid launch screen asks “Who’s watching?” and then shows only that profile’s approved channels.
-- Existing v1 approved channels automatically migrate into a default `Kids` profile on that device.
-- Pasting a YouTube channel URL or @handle still works as a backup.
+- Dark mode is the default interface.
+- Parent email/password account via Supabase Auth.
+- Kid profiles sync across devices.
+- Approved channels sync per kid profile.
+- Search YouTube channels by show/channel name.
+- Parent PIN remains local to each device.
+- Optional bedtime auto-dim schedule synced across the family account.
+- Bedtime dim start time, end time, and brightness level are configurable.
+- The app uses an in-app dim layer; browsers/PWAs cannot change the iPad's actual hardware brightness.
 
-## Deploy to Vercel
+## Vercel environment variables
 
-Keep the existing Vercel environment variable:
+Keep/add these in the Vercel project:
 
-`YOUTUBE_API_KEY`
+- `YOUTUBE_API_KEY`
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
 
-Upload/deploy this folder over the existing app. No new API key or environment variable is required.
+## Supabase setup
 
-## YouTube search quota
+Create a Supabase project, then run the entire contents of:
 
-The channel search button calls YouTube `search.list`, so it only searches when a parent presses Search or Enter; it does not make API calls on every keystroke.
+`sql/v4-family-sync-and-bedtime.sql`
 
-## Storage
+in Supabase SQL Editor.
 
-Profiles, approved channels, the selected profile, and the parent PIN are stored in the device browser's localStorage. Each tablet/browser therefore has its own setup. Cloud account sync can be added later if needed.
+Enable Email/Password authentication in Supabase Auth.
+
+## Bedtime behavior
+
+The schedule uses the local clock on each device. For example, `19:30` to `07:00` dims the app from 7:30 PM through 7:00 AM. The settings are stored in the parent's family account and sync to every signed-in device.
